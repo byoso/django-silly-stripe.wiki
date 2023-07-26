@@ -71,3 +71,68 @@ SILLY_STRIPE = {
 | dss/checkout/ | POST | Build the checkout page and redirect to it |
 | dss/webhook/ | POST | Used by stripe to communicate, you should not need it in your code directly |
 | dss/subscription_cancel/ | PUT | End the subscription according to the setting 'SUBSCRIPTION_CANCEL' |
+
+
+## Use it in your app
+
+### Django classic
+
+In a classic template
+**some_page.html**
+```html
+<script>
+// Subscribe button
+    let subscribe = document.getElementById('subscribe');
+    document.addEventListener('DOMContentLoaded', () => {
+    subscribe.addEventListener('click', () => {
+        axios({
+        method: 'post',
+        url: '{% url "dss_checkout" %}',
+        data: {
+            // the price id should be given via the context of the view,
+            // not hard coded like here
+            'priceId': 'price_1NT4BqCyzfytDBEqarffvBjA',
+        },
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}',
+        }
+        }).then(response => {
+        console.log(response.data);
+        window.location.href = response.data.url;
+        }).catch(error => {
+        console.log(error);
+        })
+    });
+    });
+
+
+// Cancel subscription button
+  let cancelSub = document.getElementById('cancel-sub');
+  document.addEventListener('DOMContentLoaded', () => {
+    cancelSub.addEventListener('click', () => {
+      console.log('cancel sub')
+      axios({
+        method: 'put',
+        url: '{% url "dss_subscription_cancel" %}',
+        data: {
+          'subId': '{{ subscription.id }}',
+        },
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}',
+        }
+      }).then(response => {
+        console.log(response.data);
+        location.reload();
+      }).catch(error => {
+        console.log(error);
+      })
+    });
+  });
+</script>
+
+```
+
+### Django with a SPA
+
+Same axios call as with classic Django, but use the headers you need instead of CSRF tokens.
+
