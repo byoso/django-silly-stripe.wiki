@@ -2,7 +2,7 @@
 
 ## Installation
 
-### In the code
+### The code
 
 `pip install django-silly-stripe`
 
@@ -36,7 +36,7 @@ urlpatterns = [
 ]
 ```
 
-### In the admin interface
+### The admin interface
 
 Once you have created your products (and prices) witin stripe online,
 go in the admin interface, and press the big green button
