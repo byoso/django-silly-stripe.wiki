@@ -20,3 +20,11 @@ SILLY_STRIPE = {
 }
 
 ```
+
+## Endpoints
+
+|URL | Method | Effect |
+|-|-|-|
+| dss/checkout/ | POST | Build the checkout page and redirect to it |
+| dss/webhook/ | POST | Used by stripe to communicate, you should not need it in your code directly |
+| dss/subscription_cancel/ | PUT | End the subscription according to the setting 'SUBSCRIPTION_CANCEL' |
