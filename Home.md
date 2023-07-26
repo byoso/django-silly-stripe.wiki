@@ -2,6 +2,8 @@
 
 ## Installation
 
+### In the code
+
 `pip install django-silly-stripe`
 
 `./manage.py migrate`
@@ -34,10 +36,11 @@ urlpatterns = [
 ]
 ```
 
-### Once you have created your products (and prices) witin stripe online:
-Go in the admin interface, and press the big green button
-"Stripe: get prices & products" to populate the database with them.
+### In the admin interface
 
+Once you have created your products (and prices) witin stripe online,
+go in the admin interface, and press the big green button
+"Stripe: get prices & products" to populate the database with them.
 
 
 ## Default Settings
