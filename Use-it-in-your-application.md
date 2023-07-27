@@ -84,7 +84,7 @@ The portal can also be created in a simpliest way:
 **some_page.html**
 ```html
 
-<form method="POST" action="{% url 'dss_portal' %}">
+<form method="GET" action="{% url 'dss_portal' %}">
   <button type="submit">Go to my portal</button>
 </form>
 
