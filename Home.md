@@ -74,12 +74,12 @@ SILLY_STRIPE = {
 
 ## Endpoints
 
-|URL | Method | Effect |
-|-|-|-|
-| dss/checkout/ | POST | Build the checkout page and redirect to it |
-| dss/webhook/ | POST | Used by stripe to communicate, you should not need it in your code directly |
-| dss/subscription_cancel/ | PUT | End the subscription according to the setting 'SUBSCRIPTION_CANCEL' |
-| dss/portal/ | GET | Redirects to stripe personnal portal |
+|URL | Method | Name | Effect |
+|-|-|-|-|
+| dss/checkout/ | POST | dss_checkout | Build the checkout page and redirect to it |
+| dss/webhook/ | POST | dss_webhook | Used by stripe to communicate, you should not need it in your code directly |
+| dss/subscription_cancel/ | PUT | dss_subscription_cancel | End the subscription according to the setting 'SUBSCRIPTION_CANCEL' |
+| dss/portal/ | GET | dss_portal | Redirects to stripe personnal portal |
 
 
 ## Use it in your app
