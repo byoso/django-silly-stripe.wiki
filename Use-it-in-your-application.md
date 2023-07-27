@@ -77,6 +77,7 @@ In a classic template
     });
   });
 </script>
+```
 
 The portal can also be created in a simpliest way:
 
@@ -86,9 +87,6 @@ The portal can also be created in a simpliest way:
 <form method="POST" action="{% url 'dss_portal' %}">
   <button type="submit">Go to my portal</button>
 </form>
-
-```
-
 
 ```
 
