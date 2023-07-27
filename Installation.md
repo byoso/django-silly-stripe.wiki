@@ -21,6 +21,8 @@ SILLY_STRIPE = {
     'DSS_PUBLIC_KEY': 'pk_xxxxxx',
     'DSS_RESTRICTED_KEY': 'rk_xxxxxx',  # optionnal
     'DSS_WEBHOOK_SECRET': 'wk_xxxxxx',
+
+    # read 'Default settings' to see more options
 }
 
 ```
