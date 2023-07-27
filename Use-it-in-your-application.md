@@ -88,7 +88,7 @@ In a classic template
 // Subscribe button
 axios({
     method: 'post',
-    url: '{% url "dss_checkout" %}',
+    url: 'dss/checkout/',
     data: {
         'priceId': 'price_xxxxxxxxxx',
     },
@@ -106,7 +106,7 @@ axios({
 // Cancel subscription button
 axios({
     method: 'put',
-    url: '{% url "dss_subscription_cancel" %}',
+    url: 'dss/subscription_cancel/',
     data: {
       'subId': 'sub_xxxxxxxxxxxx',
     },
