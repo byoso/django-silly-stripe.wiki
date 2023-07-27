@@ -55,7 +55,7 @@ SILLY_STRIPE = {
     'DSS_RESTRICTED_KEY': 'rk_xxxxxx',  # optionnal
     'DSS_WEBHOOK_SECRET': 'wk_xxxxxx',
     'DSS_PREFIX': 'dss/',
-    # Django Silly Stripe Endpoints
+    # Endpoints
     'USE_CHECKOUT': True,
     'USE_SUBSCRIPTIONS_CANCEL': True,
     'USE_WEBHOOK': True,
@@ -132,6 +132,27 @@ In a classic template
       }).then(response => {
         console.log(response.data);
         location.reload();
+      }).catch(error => {
+        console.log(error);
+      })
+    });
+  });
+
+
+// Get to the client portal
+  let portal = document.getElementById('portal');
+  document.addEventListener('DOMContentLoaded', () => {
+    portal.addEventListener('click', () => {
+      console.log('portal')
+      axios({
+        method: 'get',
+        url: "{% url 'dss_portal' %}",
+        headers: {
+          'X-CSRFToken': '{{ csrf_token }}',
+        }
+      }).then(response => {
+        console.log(response.data);
+        window.location.href = response.data.url
       }).catch(error => {
         console.log(error);
       })
