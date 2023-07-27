@@ -111,7 +111,7 @@ axios({
       'subId': 'sub_xxxxxxxxxxxx',
     },
     headers: {
-      'Token': '{{ csrf_token }}',
+      'Token': 'token_xxxxxxx',
     }
 }).then(response => {
     console.log(response.data);
