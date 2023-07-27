@@ -81,5 +81,58 @@ In a classic template
 
 ### Django with a SPA
 
-Same axios call as with classic Django, but use the headers you need instead of CSRF tokens.
+**Axios calls**
+
+```js
+
+// Subscribe button
+axios({
+    method: 'post',
+    url: '{% url "dss_checkout" %}',
+    data: {
+        'priceId': 'price_xxxxxxxxxx',
+    },
+    headers: {
+        'Token': 'token_here_xxxxxxxxxx',
+    }
+}).then(response => {
+    console.log(response.data);
+    window.location.href = response.data.url;
+}).catch(error => {
+    console.log(error);
+})
+
+
+// Cancel subscription button
+axios({
+    method: 'put',
+    url: '{% url "dss_subscription_cancel" %}',
+    data: {
+      'subId': 'sub_xxxxxxxxxxxx',
+    },
+    headers: {
+      'Token': '{{ csrf_token }}',
+    }
+}).then(response => {
+    console.log(response.data);
+    location.reload();
+}).catch(error => {
+    console.log(error);
+})
+
+
+// Get to the client portal
+axios({
+    method: 'get',
+    url: "dss/portal/",
+    headers: {
+      'Token': 'token_xxxxxxxxx',
+    }
+}).then(response => {
+    console.log(response.data);
+    window.location.href = response.data.url
+}).catch(error => {
+    console.log(error);
+})
+```
 
