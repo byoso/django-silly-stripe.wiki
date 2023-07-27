@@ -1,5 +1,7 @@
 # Documentation
 
+# [Home](https://github.com/byoso/django-silly-stripe/wiki)
+
 # [Installation](https://github.com/byoso/django-silly-stripe/wiki/Installation)
 
 # [Defaults settings](https://github.com/byoso/django-silly-stripe/wiki/Default-settings)
