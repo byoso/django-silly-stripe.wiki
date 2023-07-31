@@ -2,9 +2,8 @@
 
 ### The code
 
+- install with pip:
 `pip install django-silly-stripe`
-
-`./manage.py migrate`
 
 **settings.py**
 ```python
@@ -26,6 +25,8 @@ SILLY_STRIPE = {
 }
 
 ```
+- In a terminal:
+`./manage.py migrate`
 
 **urls.py**
 ```python
