@@ -144,17 +144,19 @@ axios({
 
 
 // Get to the client portal
-axios({
-    method: 'get',
-    url: "dss/portal/",
-    headers: {
-      'Token': 'token_xxxxxxxxx',
-    }
-}).then(response => {
-    console.log(response.data);
-    window.location.href = response.data.url
-}).catch(error => {
-    console.log(error);
-})
+      axios({
+        method: 'get',
+        url: "dss/portal/",
+        headers: {
+          'Authorization': "Token " + this.$store.state.token,
+        }
+      })
+      .then(response => {
+        console.log(response.data);
+        window.location.href = response.data.url
+      })
+      .catch(error => {
+        console.log(error);
+      })
 ```
 
