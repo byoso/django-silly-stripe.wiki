@@ -4,6 +4,7 @@ Django Silly Stripe provides 2 helpers that you can use in your views
 from django_silly_stripe import (
     user_creates_new_customer,
     get_user_subscriptions,
+    get_subscription_user,
     )
 ```
 
@@ -14,3 +15,6 @@ Returns user
 ## get_user_subscriptions(user)
 If the user have one or more 'active' or 'trialing' subscriptions, it will return a QuerySet of these subscriptions,
 otherwise it will return None.
+
+## get_subscription_user(subscription)
+If the subscription have a user, it will return the user, otherwise, it will return None.
