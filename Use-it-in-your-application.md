@@ -8,7 +8,7 @@ In a classic template
 **some_page.html**
 ```html
 <script>
-// Subscribe button
+// Subscribe button (with checkout)
     let subscribe = document.getElementById('subscribe');
     document.addEventListener('DOMContentLoaded', () => {
     subscribe.addEventListener('click', () => {
@@ -91,27 +91,38 @@ The portal can also be created in a simpliest way:
 ```
 
 ### Django with a SPA
+Be sure Django Silly Stripe is configured for an 'SPA' and not on the default 'CLASSIC':
+
+**settings.py**
+
+```python
+SILLY_STRIPE = {
+    # ...
+    'AUTO_SET': 'SPA',
+    # ...
+}
+```
 
 **Axios calls**
 
 ```js
 
-// Subscribe button
-axios({
-    method: 'post',
-    url: 'dss/checkout/',
-    data: {
-        'priceId': 'price_xxxxxxxxxx',
-    },
-    headers: {
-        'Token': 'token_here_xxxxxxxxxx',
-    }
-}).then(response => {
-    console.log(response.data);
-    window.location.href = response.data.url;
-}).catch(error => {
-    console.log(error);
-})
+// Subscribe button (with checkout)
+      axios({
+        method: 'post',
+        url: 'dss/checkout/',
+        data: {
+            'priceId': priceId,
+        },
+        headers: {
+            'Authorization': "Token " + this.$store.state.token,
+        }
+      }).then(response => {
+        console.log(response.data);
+        window.location.href = response.data.url;
+      }).catch(error => {
+        console.log(error);
+      })
 
 
 // Cancel subscription button
