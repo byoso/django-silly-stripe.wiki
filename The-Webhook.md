@@ -1,29 +1,36 @@
+Before going further, be sure you defined an url for the webhook in stripe online, and set the webhook key in settings.SILLY_STRIPE (in your 'settings.py').
+
 Django Silly Stripe provides a webhook that is enough for simple subsciptions, it handles only 2 stripe events: "customer.subscription.updated" and "customer.subscription.deleted".
 
 Stripe needs a webhook to handle the events that stripe communicates to your app. As you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
 
 - keep using the provided webhook, and catch the signals on database changes to do your stuff (easiest for simple needs)
 
-Django Silly Stripe's webhook only write datas in the Subscription model, so you can do like following.
+Django Silly Stripe's webhook only write datas in the Subscription model, so you can do like following. In this simple example, the 'User' model have a 'is_subscriber' attribute.
 
 **signal catch example in any models.py or urls.py file**
 ```python
 from django.db.models.signals import post_save, pre_delete
 
 from django_silly_stripe.models import Subscription
+from django_silly_stripe.helpers import (
+    get_subscription_user,
+    get_user_subscriptions,
+)
 
-# signal on subscription update
-def on_subscription_update(sender, instance, created, **kwargs):
-    print("=== Signal: on_subscription_update ===")
-    # do things here
+# signal on subscription change
+def on_subscription_change(sender, instance, **kwargs):
+    subscription = instance
+    user = get_subscription_user(subscription)
+    if get_user_subscriptions(user):
+        user.is_subscriber = True
+    else:
+        user.is_subscriber = False
+    user.save()
 
-# signal on subscription delete
-def on_subscription_delete(sender, instance, **kwargs):
-    print("=== Signal: on_subscription_delete ===")
-    # do things here
+post_save.connect(on_subscription_change, sender=Subscription)
+post_delete.connect(on_subscription_change, sender=Subscription)
 
-post_save.connect(on_subscription_update, sender=Subscription)
-pre_delete.connect(on_subscription_delete, sender=Subscription)
 ```
 
 - create and use your own webhook (best choice if you need something more refined)
