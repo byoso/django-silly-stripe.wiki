@@ -1,7 +1,7 @@
 Django Silly Stripe provides a few helpers that you can use in your views
 
 ```python
-from django_silly_stripe import (
+from django_silly_stripe.helpers import (
     user_creates_new_customer,
     get_user_subscriptions,
     get_subscription_user,
