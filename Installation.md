@@ -33,12 +33,13 @@ SILLY_STRIPE = {
 
 urlpatterns = [
     # ...
-    path('', include('django_silly_stripe.urls')),  # note that there will be the prefix 'dss/' by default (see 'Default Settings' below)
+    # note that there will be the prefix 'dss/' by default (see 'Default Settings' below)
+    path('', include('django_silly_stripe.urls')),
 ]
 ```
 
 ### The admin interface
 
-Once you have created your products (and prices) witin stripe online,
+Once you have created your products (and prices) within stripe online,
 go in the admin interface, and press the big green button
 "Stripe: get prices & products" to populate the database with them.
