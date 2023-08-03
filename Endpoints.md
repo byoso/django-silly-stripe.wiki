@@ -8,7 +8,7 @@
 | dss/subscription_cancel/ | PUT | subId | dss_subscription_cancel | End the subscription according to the setting 'SUBSCRIPTION_CANCEL' |
 | dss/portal/ | GET | - | dss_portal | Redirects to stripe personnal portal |
 
-**Internal endpoints (just for information, you should not use them)**
+**Internal endpoints (just for information, you should not use them directly)**
 
 |URL* | Method | Name | Effect |
 |-|-|-|-|
