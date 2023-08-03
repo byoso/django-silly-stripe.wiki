@@ -1,6 +1,10 @@
-Stripe needs a webhook to handle the events that stripe communicates to your app. Django Silly Stripe provides a webhook that is enough to handle simple subsciptions. But, as you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
+Django Silly Stripe provides a webhook that is enough for simple subsciptions, it handles only 2 stripe events: "customer.subscription.updated" and "customer.subscription.deleted".
+
+Stripe needs a webhook to handle the events that stripe communicates to your app. As you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
 
 - keep using the provided webhook, and catch the signals on database changes to do your stuff (easiest for simple needs)
+
+Django Silly Stripe's webhook only write datas in the Subscription model, so you can do like following.
 
 **signal catch example in any models.py or urls.py file**
 ```python
