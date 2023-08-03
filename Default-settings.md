@@ -6,7 +6,7 @@
 # ...
 SILLY_STRIPE = {
     # Basic settings
-    'AUTO_SET': 'CLASSIC',  # 'CLASSIC' or 'SPA'
+    'AUTO_SET': 'CLASSIC',  # 'CLASSIC' or 'SPA', choose 'SPA' if you're using Django Rest Framework
     'DSS_SECRET_KEY': 'sk_xxxxxx',
     'DSS_PUBLIC_KEY': 'pk_xxxxxx',
     'DSS_RESTRICTED_KEY': 'rk_xxxxxx',  # optionnal
