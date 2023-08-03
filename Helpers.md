@@ -1,4 +1,4 @@
-Django Silly Stripe provides 2 helpers that you can use in your views
+Django Silly Stripe provides a few helpers that you can use in your views
 
 ```python
 from django_silly_stripe import (
