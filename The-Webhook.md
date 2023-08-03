@@ -28,7 +28,7 @@ For that you need first to close the provided webhook within the settings:
 
 **settings.py**
 ```python
-SILY_STRIPE = {
+SILLY_STRIPE = {
     # ...
     'USE_WEBHOOK': False,
 }
