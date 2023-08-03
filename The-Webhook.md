@@ -1,6 +1,6 @@
-Stripe needs a webhook to handle the events that stripe communicates to your app. Django Silly Stripe provides a webhook, but, as you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
+Stripe needs a webhook to handle the events that stripe communicates to your app. Django Silly Stripe provides a webhook that is enough to handle simple subsciptions. But, as you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
 
-- keep using the provided webhook, and catch the signals on database changes to do your stuff
+- keep using the provided webhook, and catch the signals on database changes to do your stuff (easiest for simple needs)
 
 **signal catch example in any models.py or urls.py file**
 ```python
@@ -22,7 +22,7 @@ post_save.connect(on_subscription_update, sender=Subscription)
 pre_delete.connect(on_subscription_delete, sender=Subscription)
 ```
 
-- create and use your own webhook
+- create and use your own webhook (best choice if you need something more refined)
 
 For that you need first to close the provided webhook within the settings:
 
