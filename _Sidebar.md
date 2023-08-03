@@ -14,10 +14,10 @@
 
 # Tips & annexes
 
-## [DSS's models](https://github.com/byoso/django-silly-stripe/wiki/Models)
+- [DSS's models](https://github.com/byoso/django-silly-stripe/wiki/Models)
 
-## [Overriding the admin interface](https://github.com/byoso/django-silly-stripe/wiki/Overriding-the-admin-interface)
+- [Overriding the admin interface](https://github.com/byoso/django-silly-stripe/wiki/Overriding-the-admin-interface)
 
-## [Helpers](https://github.com/byoso/django-silly-stripe/wiki/Helpers)
+- [Helpers](https://github.com/byoso/django-silly-stripe/wiki/Helpers)
 
-## [Additionnal views for Django Rest Framework](https://github.com/byoso/django-silly-stripe/wiki/SPA-additionnal-views)
+- [Additionnal views for Django Rest Framework](https://github.com/byoso/django-silly-stripe/wiki/SPA-additionnal-views)
