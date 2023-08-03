@@ -3,6 +3,9 @@
 ### The code
 
 - install with pip:
+
+`pip install stripe` (5.4.0+)
+
 `pip install django-silly-stripe`
 
 **settings.py**
