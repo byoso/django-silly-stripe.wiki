@@ -10,7 +10,7 @@ Django Silly Stripe's webhook only write datas in the Subscription model, so you
 
 **signal catch example in any models.py or urls.py file**
 ```python
-from django.db.models.signals import post_save, pre_delete
+from django.db.models.signals import post_save, post_delete
 
 from django_silly_stripe.models import Subscription
 from django_silly_stripe.helpers import (
