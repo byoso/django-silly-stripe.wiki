@@ -1,4 +1,4 @@
-You will need tho write a webhook to handle the datas sent to your app by stripe. Django Silly Stripe provides a webhook, but, as you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
+Stripe needs a webhook to handle the events that stripe communicates to your app. Django Silly Stripe provides a webhook, but, as you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
 
 - keep using the provided webhook, and catch the signals on database changes to do your stuff
 
@@ -21,6 +21,7 @@ def on_subscription_delete(sender, instance, **kwargs):
 post_save.connect(on_subscription_update, sender=Subscription)
 pre_delete.connect(on_subscription_delete, sender=Subscription)
 ```
+
 - create and use your own webhook
 
 For that you need first to close the provided webhook within the settings:
@@ -35,7 +36,14 @@ SILY_STRIPE = {
 
 **views.py (example)**
 ```python
+import json
+
+import stripe
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+
 from django_silly_stripe.models import Subscription
+
 
 @csrf_exempt
 def webhook(request):
