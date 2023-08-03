@@ -25,6 +25,7 @@ pre_delete.connect(on_subscription_delete, sender=Subscription)
 - create and use your own webhook
 
 For that you need first to close the provided webhook within the settings:
+
 **settings.py**
 ```python
 SILY_STRIPE = {
