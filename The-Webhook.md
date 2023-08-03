@@ -65,7 +65,7 @@ def webhook(request):
 
     try:
         event = stripe.Event.construct_from(
-        json.loads(stripe_payload), stripe.api_key
+            json.loads(stripe_payload), stripe.api_key
         )
     except ValueError:
         # Invalid payload
