@@ -2,9 +2,9 @@ Before going further, be sure you defined an url for the webhook in stripe onlin
 
 Django Silly Stripe provides a webhook that is enough for simple subsciptions, it handles only 2 stripe events: "customer.subscription.updated" and "customer.subscription.deleted".
 
-Stripe needs a webhook to handle the events that stripe communicates to your app. As you will probably want to do something in reaction to stripe's incoming datas, you will have 2 choices:
+Stripe needs a webhook to handle the events that stripe communicates to your app. As you will probably want to do something in reaction to stripe's incoming datas, you will have 2 options.
 
-- keep using the provided webhook, and catch the signals on database changes to do your stuff (easiest for simple needs)
+## Option 1: keep using the provided webhook, and catch the signals on database changes to do your stuff (easiest for simple needs)
 
 Django Silly Stripe's webhook only write datas in the Subscription model, so you can do like following. In this simple example, the 'User' model have a 'is_subscriber' attribute.
 
@@ -33,7 +33,7 @@ post_delete.connect(on_subscription_change, sender=Subscription)
 
 ```
 
-- create and use your own webhook (best choice if you need something more refined)
+## Option 2: create and use your own webhook (best choice if you need something more refined)
 
 For that you need first to close the provided webhook within the settings:
 
