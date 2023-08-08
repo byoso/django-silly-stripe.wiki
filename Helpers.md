@@ -18,3 +18,6 @@ otherwise it will return None.
 
 ## get_subscription_user(subscription)
 If the subscription have a user, it will return the user, otherwise, it will return None.
+
+## dev_log(*args)
+Prints the args in the terminal just like would do 'print', but only if, in settings.py, SILLY_STRIPE['PRINT_DEV_LOGS'] == True.
